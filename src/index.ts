@@ -669,22 +669,18 @@ class Cumulonimbus {
    * @returns A promise that resolves to an API response containing the success message.
    * @link https://docs.alekeagle.me/api/account#put-users-verify
    */
-  public async verifyEmail(
-    token: string,
-  ): Promise<
-    Cumulonimbus.APIResponse<Structures.Success<'VERIFY_EMAIL_SUCCESS'>>
-  > {
-    return this.call<Structures.Success<'VERIFY_EMAIL_SUCCESS'>>(
-      `/users/verify`,
-      {
-        method: 'PUT',
-        headers: WITH_BODY,
-        body: JSON.stringify({
-          token,
-        }),
-      },
-    );
-  }
+  public verifyEmail = this.manufactureMethod<
+    [token: string],
+    Structures.Success<'VERIFY_EMAIL_SUCCESS'>
+  >(
+    () => `/users/me/verify`,
+    'PUT',
+    WITH_BODY,
+    (token) =>
+      JSON.stringify({
+        token,
+      }),
+  );
 
   /**
    * Verify another user's email.
