@@ -55,11 +55,15 @@ class Cumulonimbus {
   private static getRatelimitHeaders(
     res: Response,
   ): Cumulonimbus.RatelimitData | null {
-    if (res.headers.get('Ratelimit-Limit')) {
+    if (res.headers.get('RateLimit-Limit')) {
       return {
-        limit: Number(res.headers.get('Ratelimit-Limit')),
-        remaining: Number(res.headers.get('Ratelimit-Remaining')),
-        reset: Number(res.headers.get('Ratelimit-Reset')),
+        limit: Number(res.headers.get('RateLimit-Limit')),
+        remaining: Number(res.headers.get('RateLimit-Remaining')),
+        reset: Number(res.headers.get('RateLimit-Reset')),
+        bucket: res.headers.get('RateLimit-Bucket')!,
+        skipped: res.headers.get('RateLimit-Skipped') === 'true',
+        reason: res.headers.get('RateLimit-Reason'),
+        retryAfter: Number(res.headers.get('Retry-After')),
       };
     } else return null;
   }
@@ -1764,6 +1768,10 @@ namespace Cumulonimbus {
     limit: number;
     remaining: number;
     reset: number;
+    skipped: boolean;
+    bucket: string;
+    reason: string | null;
+    retryAfter: number | null;
   }
 
   export interface ClientOptions {
