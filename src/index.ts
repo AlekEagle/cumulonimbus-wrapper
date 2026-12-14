@@ -296,6 +296,90 @@ class Cumulonimbus {
     return new Cumulonimbus(json.token, clientOptions);
   }
 
+  /**
+   * Request a password reset for an account.
+   * @returns A promise that resolves when the password reset request has been sent.
+   */
+  public static async requestPasswordReset(
+    username: string,
+    clientOptions?: Cumulonimbus.ClientOptions,
+  ): Promise<Structures.Success<'SEND_PASSWORD_RESET_SUCCESS'>> {
+    const headers: { [key: string]: string } = {
+      'Content-Type': 'application/json',
+      'User-Agent': USER_AGENT,
+    };
+    const res = await fetch(
+      (clientOptions && clientOptions.baseURL
+        ? clientOptions.baseURL
+        : Cumulonimbus.BASE_URL) + '/request-password-reset',
+      {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          username,
+        }),
+      },
+    );
+
+    let ratelimit = Cumulonimbus.getRatelimitHeaders(res);
+
+    const json: any = await res.json();
+
+    if (!res.ok) {
+      switch ((json as Structures.Error).code) {
+        case 'MISSING_FIELDS_ERROR':
+          throw new Cumulonimbus.MissingFieldsError(json, ratelimit);
+        default:
+          throw new Cumulonimbus.ResponseError(json, ratelimit);
+      }
+    }
+
+    return json as Structures.Success<'SEND_PASSWORD_RESET_SUCCESS'>;
+  }
+
+  /**
+   * Perform a password reset with a provided password reset token.
+   * @returns A promise that resolves when the password reset has been completed.
+   */
+  public static async passwordReset(
+    token: string,
+    password: string,
+    clientOptions?: Cumulonimbus.ClientOptions,
+  ): Promise<Structures.Success<'PASSWORD_RESET_SUCCESS'>> {
+    const headers: { [key: string]: string } = {
+      'Content-Type': 'application/json',
+      'User-Agent': USER_AGENT,
+    };
+    const res = await fetch(
+      (clientOptions && clientOptions.baseURL
+        ? clientOptions.baseURL
+        : Cumulonimbus.BASE_URL) + '/password-reset',
+      {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify({
+          token,
+          password,
+        }),
+      },
+    );
+
+    let ratelimit = Cumulonimbus.getRatelimitHeaders(res);
+
+    const json: any = await res.json();
+
+    if (!res.ok) {
+      switch ((json as Structures.Error).code) {
+        case 'MISSING_FIELDS_ERROR':
+          throw new Cumulonimbus.MissingFieldsError(json, ratelimit);
+        default:
+          throw new Cumulonimbus.ResponseError(json, ratelimit);
+      }
+    }
+
+    return json as Structures.Success<'PASSWORD_RESET_SUCCESS'>;
+  }
+
   // API Status Methods
 
   /**
