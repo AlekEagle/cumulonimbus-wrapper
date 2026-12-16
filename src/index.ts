@@ -385,7 +385,7 @@ class Cumulonimbus {
   /**
    * Get the API status of the Cumulonimbus API.
    * @returns A promise that resolves to the API status.
-   * @link https://docs.alekeagle.me/api/#your-first-request
+   * @link https://docs.cumulonimbus.link/api/#your-first-request
    */
   public static async getAPIStatus(
     clientOptions?: Cumulonimbus.ClientOptions,
@@ -406,7 +406,7 @@ class Cumulonimbus {
   /**
    * Get the API status of the Cumulonimbus thumbnail API.
    * @returns A promise that resolves to the API status.
-   * @link https://docs.alekeagle.me/api/#your-first-request
+   * @link https://docs.cumulonimbus.link/api/#your-first-request
    */
   public static async getThumbnailAPIStatus(
     clientOptions?: Cumulonimbus.ClientOptions,
@@ -442,7 +442,7 @@ class Cumulonimbus {
   /**
    * Get the API status of the Cumulonimbus API. This method is an alias of the static method and is automatically populated with the client's options.
    * @returns A promise that resolves to the API status.
-   * @link https://docs.alekeagle.me/api/#your-first-request
+   * @link https://docs.cumulonimbus.link/api/#your-first-request
    */
   public async getAPIStatus(): Promise<Structures.APIStatus> {
     return await Cumulonimbus.getAPIStatus(this.options);
@@ -451,7 +451,7 @@ class Cumulonimbus {
   /**
    * Get the API status of the Cumulonimbus thumbnail API. This method is an alias of the static method and is automatically populated with the client's options.
    * @returns A promise that resolves to the API status.
-   * @link https://docs.alekeagle.me/api/#your-first-request
+   * @link https://docs.cumulonimbus.link/api/#your-first-request
    */
   public async getThumbnailAPIStatus(): Promise<Structures.APIStatus> {
     return await Cumulonimbus.getThumbnailAPIStatus(this.options);
@@ -460,7 +460,7 @@ class Cumulonimbus {
   /**
    * Creates a scoped session.
    * @returns A promise that resolves to an API response containing the created session.
-   * @link https://docs.alekeagle.me/api/session#post-users-me-sessions
+   * @link https://docs.cumulonimbus.link/api/session#post-users-me-sessions
    */
   public createScopedSession = this.manufactureMethod<
     [
@@ -489,7 +489,7 @@ class Cumulonimbus {
   /**
    * Get information about one of your own sessions.
    * @returns A promise that resolves to an API response containing the session.
-   * @link https://docs.alekeagle.me/api/session#get-users-me-sessions-sid
+   * @link https://docs.cumulonimbus.link/api/session#get-users-me-sessions-sid
    */
   public getSelfSession = this.manufactureMethodGet<
     [sid?: null | string],
@@ -499,7 +499,7 @@ class Cumulonimbus {
   /**
    * Update one of your own sessions.
    * @returns A promise that resolves to an API response containing the updated session.
-   * @link https://docs.alekeagle.me/api/session#patch-users-me-sessions-sid
+   * @link https://docs.cumulonimbus.link/api/session#patch-users-me-sessions-sid
    */
   public updateSelfSession = this.manufactureMethod<
     [sid: undefined | null | string, name: string],
@@ -514,7 +514,7 @@ class Cumulonimbus {
   /**
    * Get information about one of a user's sessions.
    * @returns A promise that resolves to an API response containing the session.
-   * @link https://docs.alekeagle.me/api/session#get-users-uid-sessions-sid
+   * @link https://docs.cumulonimbus.link/api/session#get-users-uid-sessions-sid
    */
   public getUserSession = this.manufactureMethodGet<
     [uid: string, sid: string],
@@ -524,7 +524,7 @@ class Cumulonimbus {
   /**
    * Update one of a user's sessions.
    * @returns A promise that resolves to an API response containing the updated session.
-   * @link https://docs.alekeagle.me/api/session#patch-users-uid-sessions-sid
+   * @link https://docs.cumulonimbus.link/api/session#patch-users-uid-sessions-sid
    */
   public updateUserSession = this.manufactureMethod<
     [uid: string, sid: string, name: string],
@@ -539,7 +539,7 @@ class Cumulonimbus {
   /**
    * Get a list of your own sessions.
    * @returns A promise that resolves to an API response containing the sessions.
-   * @link https://docs.alekeagle.me/api/session#get-users-me-sessions
+   * @link https://docs.cumulonimbus.link/api/session#get-users-me-sessions
    */
   public getSelfSessions = this.manufactureMethodGet<
     [options?: { limit?: number; offset?: number }],
@@ -549,7 +549,7 @@ class Cumulonimbus {
   /**
    * Get a list of a user's sessions.
    * @returns A promise that resolves to an API response containing the sessions.
-   * @link https://docs.alekeagle.me/api/session#get-users-uid-sessions
+   * @link https://docs.cumulonimbus.link/api/session#get-users-uid-sessions
    */
   public getUserSessions = this.manufactureMethodGet<
     [uid: string, options?: { limit?: number; offset?: number }],
@@ -559,7 +559,7 @@ class Cumulonimbus {
   /**
    * Delete one of your own sessions.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/session#delete-users-me-sessions-sid
+   * @link https://docs.cumulonimbus.link/api/session#delete-users-me-sessions-sid
    */
   public deleteSelfSession = this.manufactureMethod<
     [sid?: null | string],
@@ -569,7 +569,7 @@ class Cumulonimbus {
   /**
    * Delete one of a user's sessions.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/session#delete-users-uid-sessions-sid
+   * @link https://docs.cumulonimbus.link/api/session#delete-users-uid-sessions-sid
    */
   public deleteUserSession = this.manufactureMethod<
     [uid: string, sid: string],
@@ -579,7 +579,7 @@ class Cumulonimbus {
   /**
    * Delete a list of your own sessions.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/session#delete-users-me-sessions
+   * @link https://docs.cumulonimbus.link/api/session#delete-users-me-sessions
    */
   public deleteSelfSessions = this.manufactureMethod<
     [sessionIDs: string[]],
@@ -591,7 +591,7 @@ class Cumulonimbus {
   /**
    * Delete a list of a user's sessions.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/session#delete-users-uid-sessions
+   * @link https://docs.cumulonimbus.link/api/session#delete-users-uid-sessions
    */
   public deleteUserSessions = this.manufactureMethod<
     [uid: string, sessionIDs: string[]],
@@ -606,7 +606,7 @@ class Cumulonimbus {
   /**
    * Delete all of your own sessions.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/session#delete-users-me-sessions-all
+   * @link https://docs.cumulonimbus.link/api/session#delete-users-me-sessions-all
    */
   public deleteAllSelfSessions = this.manufactureMethod<
     [includeSelf?: undefined | boolean],
@@ -622,7 +622,7 @@ class Cumulonimbus {
   /**
    * Delete all of a user's sessions.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/session#delete-users-uid-sessions-all
+   * @link https://docs.cumulonimbus.link/api/session#delete-users-uid-sessions-all
    */
   public deleteAllUserSessions = this.manufactureMethod<
     [uid: string, passwordOrSFR: string | Cumulonimbus.SecondFactorResponse],
@@ -644,7 +644,7 @@ class Cumulonimbus {
   /**
    * Get a list of all users.
    * @returns A promise that resolves to an API response containing the users.
-   * @link https://docs.alekeagle.me/api/account#get-users
+   * @link https://docs.cumulonimbus.link/api/account#get-users
    */
   public getUsers = this.manufactureMethodGet<
     [options?: { limit?: number; offset?: number }],
@@ -654,14 +654,14 @@ class Cumulonimbus {
   /**
    * Get information about your own user.
    * @returns A promise that resolves to an API response containing the user.
-   * @link https://docs.alekeagle.me/api/account#get-users-me
+   * @link https://docs.cumulonimbus.link/api/account#get-users-me
    */
   public getSelf = this.manufactureMethodGet<[], Structures.User>('/users/me');
 
   /**
    * Get information about a user.
    * @returns A promise that resolves to an API response containing the user.
-   * @link https://docs.alekeagle.me/api/account#get-users-id
+   * @link https://docs.cumulonimbus.link/api/account#get-users-id
    */
   public getUser = this.manufactureMethodGet<[id: string], Structures.User>(
     (user) => `/users/${user}`,
@@ -670,7 +670,7 @@ class Cumulonimbus {
   /**
    * Edit your own username.
    * @returns A promise that resolves to an API response containing the user.
-   * @link https://docs.alekeagle.me/api/account#put-users-me-username
+   * @link https://docs.cumulonimbus.link/api/account#put-users-me-username
    */
   public editSelfUsername = this.manufactureMethod<
     [
@@ -689,7 +689,7 @@ class Cumulonimbus {
   /**
    * Edit a user's username.
    * @returns A promise that resolves to an API response containing the user.
-   * @link https://docs.alekeagle.me/api/account#put-users-id-username
+   * @link https://docs.cumulonimbus.link/api/account#put-users-id-username
    */
   public editUserUsername = this.manufactureMethod<
     [
@@ -714,7 +714,7 @@ class Cumulonimbus {
   /**
    * Edit your own email.
    * @returns A promise that resolves to an API response containing the user.
-   * @link https://docs.alekeagle.me/api/account#put-users-me-email
+   * @link https://docs.cumulonimbus.link/api/account#put-users-me-email
    */
   public editSelfEmail = this.manufactureMethod<
     [email: string, passwordOrSFR: string | Cumulonimbus.SecondFactorResponse],
@@ -730,7 +730,7 @@ class Cumulonimbus {
   /**
    * Edit a user's email.
    * @returns A promise that resolves to an API response containing the user.
-   * @link https://docs.alekeagle.me/api/account#put-users-id-email
+   * @link https://docs.cumulonimbus.link/api/account#put-users-id-email
    */
   public editUserEmail = this.manufactureMethod<
     [
@@ -755,7 +755,7 @@ class Cumulonimbus {
   /**
    * Verify your own email with the verification token.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/account#put-users-verify
+   * @link https://docs.cumulonimbus.link/api/account#put-users-verify
    */
   public verifyEmail = this.manufactureMethod<
     [token: string],
@@ -773,7 +773,7 @@ class Cumulonimbus {
   /**
    * Verify another user's email.
    * @returns A promise that resolves to an API response containing the user.
-   * @link https://docs.alekeagle.me/api/account#put-users-id-verify
+   * @link https://docs.cumulonimbus.link/api/account#put-users-id-verify
    */
   public verifyUserEmail = this.manufactureMethod<
     [id: string, passwordOrSFR: string | Cumulonimbus.SecondFactorResponse],
@@ -792,7 +792,7 @@ class Cumulonimbus {
   /**
    * Resend a verification email for your own email.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/account#get-users-me-verify
+   * @link https://docs.cumulonimbus.link/api/account#get-users-me-verify
    */
   public resendSelfVerificationEmail = this.manufactureMethodGet<
     [],
@@ -802,7 +802,7 @@ class Cumulonimbus {
   /**
    * Resend a verification email for another user's email.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/account#get-users-id-verify
+   * @link https://docs.cumulonimbus.link/api/account#get-users-id-verify
    */
   public resendUserVerificationEmail = this.manufactureMethodGet<
     [id: string],
@@ -812,7 +812,7 @@ class Cumulonimbus {
   /**
    * Unverify another user's email.
    * @returns A promise that resolves to an API response containing the user.
-   * @link https://docs.alekeagle.me/api/account#delete-users-id-verify
+   * @link https://docs.cumulonimbus.link/api/account#delete-users-id-verify
    */
   public unverifyUserEmail = this.manufactureMethod<
     [id: string, passwordOrSFR: string | Cumulonimbus.SecondFactorResponse],
@@ -832,7 +832,7 @@ class Cumulonimbus {
   /**
    * Edit your own password.
    * @returns A promise that resolves to an API response containing the user.
-   * @link https://docs.alekeagle.me/api/account#put-users-me-password
+   * @link https://docs.cumulonimbus.link/api/account#put-users-me-password
    */
   public editSelfPassword = this.manufactureMethod<
     [
@@ -851,7 +851,7 @@ class Cumulonimbus {
   /**
    * Edit a user's password.
    * @returns A promise that resolves to an API response containing the user.
-   * @link https://docs.alekeagle.me/api/account#put-users-id-password
+   * @link https://docs.cumulonimbus.link/api/account#put-users-id-password
    */
   public editUserPassword = this.manufactureMethod<
     [
@@ -876,7 +876,7 @@ class Cumulonimbus {
   /**
    * Grants a user staff permissions.
    * @returns A promise that resolves to an API response containing the user.
-   * @link https://docs.alekeagle.me/api/account#put-users-id-staff
+   * @link https://docs.cumulonimbus.link/api/account#put-users-id-staff
    */
   public grantStaff = this.manufactureMethod<
     [user: string, passwordOrSFR: string | Cumulonimbus.SecondFactorResponse],
@@ -897,7 +897,7 @@ class Cumulonimbus {
   /**
    * Revokes a user's staff permissions.
    * @returns A promise that resolves to an API response containing the user.
-   * @link https://docs.alekeagle.me/api/account#delete-users-id-staff
+   * @link https://docs.cumulonimbus.link/api/account#delete-users-id-staff
    */
   public revokeStaff = this.manufactureMethod<
     [user: string, passwordOrSFR: string | Cumulonimbus.SecondFactorResponse],
@@ -917,7 +917,7 @@ class Cumulonimbus {
   /**
    * Ban a user.
    * @returns A promise that resolves to an API response containing the user.
-   * @link https://docs.alekeagle.me/api/account#put-users-id-ban
+   * @link https://docs.cumulonimbus.link/api/account#put-users-id-ban
    */
   public banUser = this.manufactureMethod<
     [
@@ -943,7 +943,7 @@ class Cumulonimbus {
   /**
    * Unban a user.
    * @returns A promise that resolves to an API response containing the user.
-   * @link https://docs.alekeagle.me/api/account#delete-users-id-ban
+   * @link https://docs.cumulonimbus.link/api/account#delete-users-id-ban
    */
   public unbanUser = this.manufactureMethod<
     [user: string, passwordOrSFR: string | Cumulonimbus.SecondFactorResponse],
@@ -963,7 +963,7 @@ class Cumulonimbus {
   /**
    * Selects a domain and subdomain for yourself.
    * @returns A promise that resolves to an API response containing the user.
-   * @link https://docs.alekeagle.me/api/account#put-users-me-domain
+   * @link https://docs.cumulonimbus.link/api/account#put-users-me-domain
    */
   public editSelfDomainSelection = this.manufactureMethod<
     [options: { domain: string; subdomain?: string }],
@@ -973,7 +973,7 @@ class Cumulonimbus {
   /**
    * Select a domain and subdomain for a user.
    * @returns A promise that resolves to an API response containing the user.
-   * @link https://docs.alekeagle.me/api/account#put-users-id-domain
+   * @link https://docs.cumulonimbus.link/api/account#put-users-id-domain
    */
   public editUserDomainSelection = this.manufactureMethod<
     [id: string, options: { domain: string; subdomain?: string }],
@@ -988,7 +988,7 @@ class Cumulonimbus {
   /**
    * Delete your own user.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/account#delete-users-me
+   * @link https://docs.cumulonimbus.link/api/account#delete-users-me
    */
   public deleteSelf = this.manufactureMethod<
     [passwordOrSFR: string | Cumulonimbus.SecondFactorResponse],
@@ -1003,7 +1003,7 @@ class Cumulonimbus {
   /**
    * Delete a user.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/account#delete-users-id
+   * @link https://docs.cumulonimbus.link/api/account#delete-users-id
    */
   public deleteUser = this.manufactureMethod<
     [id: string, passwordOrSFR: string | Cumulonimbus.SecondFactorResponse],
@@ -1023,7 +1023,7 @@ class Cumulonimbus {
   /**
    * Delete a list of specified users.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/account#delete-users
+   * @link https://docs.cumulonimbus.link/api/account#delete-users
    */
   public deleteUsers = this.manufactureMethod<
     [
@@ -1044,7 +1044,7 @@ class Cumulonimbus {
   /**
    * Fetches a list of domains.
    * @returns A promise that resolves to an API response containing the domains.
-   * @link https://docs.alekeagle.me/api/domain#get-domains
+   * @link https://docs.cumulonimbus.link/api/domain#get-domains
    */
   public getDomains = this.manufactureMethodGet<
     [
@@ -1065,7 +1065,7 @@ class Cumulonimbus {
   /**
    * Fetches a domain.
    * @returns A promise that resolves to an API response containing the domain.
-   * @link https://docs.alekeagle.me/api/domain#get-domains-id
+   * @link https://docs.cumulonimbus.link/api/domain#get-domains-id
    */
   public getDomain = this.manufactureMethodGet<[id: string], Structures.Domain>(
     (id) => `/domains/${id}`,
@@ -1074,7 +1074,7 @@ class Cumulonimbus {
   /**
    * Creates a domain.
    * @returns A promise that resolves to an API response containing the domain.
-   * @link https://docs.alekeagle.me/api/domain#post-domains
+   * @link https://docs.cumulonimbus.link/api/domain#post-domains
    */
   public createDomain = this.manufactureMethod<
     [id: string, subdomains?: boolean | undefined],
@@ -1086,7 +1086,7 @@ class Cumulonimbus {
   /**
    * Allows subdomains for a domain.
    * @returns A promise that resolves to an API response containing the domain.
-   * @link https://docs.alekeagle.me/api/domain#put-domains-id-subdomains
+   * @link https://docs.cumulonimbus.link/api/domain#put-domains-id-subdomains
    */
   public allowSubdomains = this.manufactureMethod<
     [id: string],
@@ -1096,7 +1096,7 @@ class Cumulonimbus {
   /**
    * Disallows subdomains for a domain.
    * @returns A promise that resolves to an API response containing the domain.
-   * @link https://docs.alekeagle.me/api/domain#delete-domains-id-subdomains
+   * @link https://docs.cumulonimbus.link/api/domain#delete-domains-id-subdomains
    */
   public disallowSubdomains = this.manufactureMethod<
     [id: string],
@@ -1106,7 +1106,7 @@ class Cumulonimbus {
   /**
    * Deletes a domain.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/domain#delete-domains-id
+   * @link https://docs.cumulonimbus.link/api/domain#delete-domains-id
    */
   public deleteDomain = this.manufactureMethod<
     [id: string],
@@ -1116,7 +1116,7 @@ class Cumulonimbus {
   /**
    * Deletes a list of domains.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/domain#delete-domains
+   * @link https://docs.cumulonimbus.link/api/domain#delete-domains
    */
   public deleteDomains = this.manufactureMethod<
     [domainIDs: string[]],
@@ -1128,7 +1128,7 @@ class Cumulonimbus {
   /**
    * Gets a list of all files.
    * @returns A promise that resolves to an API response containing the files.
-   * @link https://docs.alekeagle.me/api/file#get-files
+   * @link https://docs.cumulonimbus.link/api/file#get-files
    */
   public getAllFiles = this.manufactureMethodGet<
     [options?: { limit?: number; offset?: number }],
@@ -1138,7 +1138,7 @@ class Cumulonimbus {
   /**
    * Gets a list of all files belonging to you.
    * @returns A promise that resolves to an API response containing the files.
-   * @link https://docs.alekeagle.me/api/file#get-users-me-files
+   * @link https://docs.cumulonimbus.link/api/file#get-users-me-files
    */
   public getSelfFiles = this.manufactureMethodGet<
     [options?: { limit?: number; offset?: number }],
@@ -1148,7 +1148,7 @@ class Cumulonimbus {
   /**
    * Gets a list of all files belonging to a user.
    * @returns  A promise that resolves to an API response containing the files.
-   * @link https://docs.alekeagle.me/api/file#get-users-uid-files
+   * @link https://docs.cumulonimbus.link/api/file#get-users-uid-files
    */
   public getUserFiles = this.manufactureMethodGet<
     [uid: string, options?: { limit?: number; offset?: number }],
@@ -1158,7 +1158,7 @@ class Cumulonimbus {
   /**
    * Fetches an arbitrary file using only its ID.
    * @returns A promise that resolves to an API response containing the file.
-   * @link https://docs.alekeagle.me/api/file#get-files-id
+   * @link https://docs.cumulonimbus.link/api/file#get-files-id
    */
   public getArbitraryFile = this.manufactureMethodGet<
     [id: string],
@@ -1168,7 +1168,7 @@ class Cumulonimbus {
   /**
    * Fetches a file belonging to you using its ID.
    * @returns A promise that resolves to an API response containing the file.
-   * @link https://docs.alekeagle.me/api/file#get-users-me-files-id
+   * @link https://docs.cumulonimbus.link/api/file#get-users-me-files-id
    */
   public getSelfFile = this.manufactureMethodGet<[id: string], Structures.File>(
     (id) => `/users/me/files/${id}`,
@@ -1177,7 +1177,7 @@ class Cumulonimbus {
   /**
    * Fetches a file belonging to a user using its ID.
    * @returns A promise that resolves to an API response containing the file.
-   * @link https://docs.alekeagle.me/api/file#get-users-uid-files-id
+   * @link https://docs.cumulonimbus.link/api/file#get-users-uid-files-id
    */
   public getUserFile = this.manufactureMethodGet<
     [uid: string, id: string],
@@ -1187,7 +1187,7 @@ class Cumulonimbus {
   /**
    * Edit the display name of a file belonging to you.
    * @returns A promise that resolves to an API response containing the file.
-   * @link https://docs.alekeagle.me/api/file#put-users-me-files-id-name
+   * @link https://docs.cumulonimbus.link/api/file#put-users-me-files-id-name
    */
   public editSelfFilename = this.manufactureMethod<
     [id: string, name: string],
@@ -1202,7 +1202,7 @@ class Cumulonimbus {
   /**
    * Edit the display name of a file belonging to a user.
    * @returns A promise that resolves to an API response containing the file.
-   * @link https://docs.alekeagle.me/api/file#put-users-uid-files-id-name
+   * @link https://docs.cumulonimbus.link/api/file#put-users-uid-files-id-name
    */
   public editUserFilename = this.manufactureMethod<
     [uid: string, id: string, name: string],
@@ -1217,7 +1217,7 @@ class Cumulonimbus {
   /**
    * Delete the display name of a file belonging to you.
    * @returns A promise that resolves to an API response containing the file.
-   * @link https://docs.alekeagle.me/api/file#delete-users-me-files-id-name
+   * @link https://docs.cumulonimbus.link/api/file#delete-users-me-files-id-name
    */
   public deleteSelfFilename = this.manufactureMethod<
     [id: string],
@@ -1227,7 +1227,7 @@ class Cumulonimbus {
   /**
    * Delete the display name of a file belonging to a user.
    * @returns A promise that resolves to an API response containing the file.
-   * @link https://docs.alekeagle.me/api/file#delete-users-uid-files-id-name
+   * @link https://docs.cumulonimbus.link/api/file#delete-users-uid-files-id-name
    */
   public deleteUserFilename = this.manufactureMethod<
     [uid: string, id: string],
@@ -1237,7 +1237,7 @@ class Cumulonimbus {
   /**
    * Edit the extension of a file belonging to you.
    * @returns A promise that resolves to an API response containing the file.
-   * @link https://docs.alekeagle.me/api/file#put-users-me-files-id-extension
+   * @link https://docs.cumulonimbus.link/api/file#put-users-me-files-id-extension
    */
   public editSelfFileExtension = this.manufactureMethod<
     [id: string, extension: string],
@@ -1252,7 +1252,7 @@ class Cumulonimbus {
   /**
    * Edit the extension of a file belonging to a user.
    * @returns A promise that resolves to an API response containing the file.
-   * @link https://docs.alekeagle.me/api/file#put-users-uid-files-id-extension
+   * @link https://docs.cumulonimbus.link/api/file#put-users-uid-files-id-extension
    */
   public editUserFileExtension = this.manufactureMethod<
     [uid: string, id: string, extension: string],
@@ -1267,7 +1267,7 @@ class Cumulonimbus {
   /**
    * Delete a file belonging to you.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/file#delete-users-me-files-id
+   * @link https://docs.cumulonimbus.link/api/file#delete-users-me-files-id
    */
   public deleteSelfFile = this.manufactureMethod<
     [id: string],
@@ -1277,7 +1277,7 @@ class Cumulonimbus {
   /**
    * Delete a file belonging to a user.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/file#delete-users-uid-files-id
+   * @link https://docs.cumulonimbus.link/api/file#delete-users-uid-files-id
    */
   public deleteUserFile = this.manufactureMethod<
     [uid: string, id: string],
@@ -1287,7 +1287,7 @@ class Cumulonimbus {
   /**
    * Delete a list of files belonging to you.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/file#delete-users-me-files
+   * @link https://docs.cumulonimbus.link/api/file#delete-users-me-files
    */
   public deleteSelfFiles = this.manufactureMethod<
     [ids: string[]],
@@ -1297,7 +1297,7 @@ class Cumulonimbus {
   /**
    * Delete a list of files belonging to a user.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/file#delete-users-uid-files
+   * @link https://docs.cumulonimbus.link/api/file#delete-users-uid-files
    */
   public deleteUserFiles = this.manufactureMethod<
     [uid: string, ids: string[]],
@@ -1312,7 +1312,7 @@ class Cumulonimbus {
   /**
    * Delete an arbitrary list of files using only their IDs.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/file#delete-files
+   * @link https://docs.cumulonimbus.link/api/file#delete-files
    */
   public deleteArbitraryFiles = this.manufactureMethod<
     [ids: string[]],
@@ -1322,7 +1322,7 @@ class Cumulonimbus {
   /**
    * Delete all of your own files.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/file#delete-users-me-files-all
+   * @link https://docs.cumulonimbus.link/api/file#delete-users-me-files-all
    */
   public deleteAllSelfFiles = this.manufactureMethod<
     [passwordOrSFR: string | Cumulonimbus.SecondFactorResponse],
@@ -1337,7 +1337,7 @@ class Cumulonimbus {
   /**
    * Delete all of a user's files.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/file#delete-users-uid-files-all
+   * @link https://docs.cumulonimbus.link/api/file#delete-users-uid-files-all
    */
   public deleteAllUserFiles = this.manufactureMethod<
     [user: string, passwordOrSFR: string | Cumulonimbus.SecondFactorResponse],
@@ -1360,7 +1360,7 @@ class Cumulonimbus {
   /**
    * Get a list of all instructions.
    * @returns A promise that resolves to an API response containing the instructions.
-   * @link https://docs.alekeagle.me/api/instruction#get-instructions
+   * @link https://docs.cumulonimbus.link/api/instruction#get-instructions
    */
   public getInstructions = this.manufactureMethodGet<
     [options?: { limit?: number; offset?: number }],
@@ -1370,7 +1370,7 @@ class Cumulonimbus {
   /**
    * Get information about an instruction.
    * @returns A promise that resolves to an API response containing the instruction.
-   * @link https://docs.alekeagle.me/api/instruction#get-instructions-id
+   * @link https://docs.cumulonimbus.link/api/instruction#get-instructions-id
    */
   public getInstruction = this.manufactureMethodGet<
     [id: string],
@@ -1380,7 +1380,7 @@ class Cumulonimbus {
   /**
    * Create an instruction.
    * @returns A promise that resolves to an API response containing the instruction.
-   * @link https://docs.alekeagle.me/api/instruction#post-instructions
+   * @link https://docs.cumulonimbus.link/api/instruction#post-instructions
    */
   public createInstruction = this.manufactureMethod<
     [
@@ -1397,7 +1397,7 @@ class Cumulonimbus {
   /**
    * Edit an instruction's name.
    * @returns A promise that resolves to an API response containing the instruction.
-   * @link https://docs.alekeagle.me/api/instruction#put-instructions-id-name
+   * @link https://docs.cumulonimbus.link/api/instruction#put-instructions-id-name
    */
   public editInstructionName = this.manufactureMethod<
     [id: string, name: string],
@@ -1412,7 +1412,7 @@ class Cumulonimbus {
   /**
    * Edit an instruction's description.
    * @returns A promise that resolves to an API response containing the instruction.
-   * @link https://docs.alekeagle.me/api/instruction#put-instructions-id-description
+   * @link https://docs.cumulonimbus.link/api/instruction#put-instructions-id-description
    */
   public editInstructionDescription = this.manufactureMethod<
     [id: string, description: string],
@@ -1427,7 +1427,7 @@ class Cumulonimbus {
   /**
    * Edit an instruction's steps.
    * @returns A promise that resolves to an API response containing the instruction.
-   * @link https://docs.alekeagle.me/api/instruction#put-instructions-id-steps
+   * @link https://docs.cumulonimbus.link/api/instruction#put-instructions-id-steps
    */
   public editInstructionSteps = this.manufactureMethod<
     [id: string, steps: Cumulonimbus.Data.InstructionStep[]],
@@ -1442,7 +1442,7 @@ class Cumulonimbus {
   /**
    * Delete an instruction's name.
    * @returns A promise that resolves to an API response containing the instruction.
-   * @link https://docs.alekeagle.me/api/instruction#delete-instructions-id-name
+   * @link https://docs.cumulonimbus.link/api/instruction#delete-instructions-id-name
    */
   public deleteInstruction = this.manufactureMethod<
     [id: string],
@@ -1452,7 +1452,7 @@ class Cumulonimbus {
   /**
    * Delete a list of instructions.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/instruction#delete-instructions
+   * @link https://docs.cumulonimbus.link/api/instruction#delete-instructions
    */
   public deleteInstructions = this.manufactureMethod<
     [ids: string[]],
@@ -1464,7 +1464,7 @@ class Cumulonimbus {
   /**
    * Fetches a list of kill switches.
    * @returns A promise that resolves to an API response containing the kill switches.
-   * @link https://docs.alekeagle.me/api/killswitches#get-killswitches
+   * @link https://docs.cumulonimbus.link/api/killswitches#get-killswitches
    */
   public getKillSwitches = this.manufactureMethodGet<
     [],
@@ -1474,7 +1474,7 @@ class Cumulonimbus {
   /**
    * Enables the specified kill switch.
    * @returns A promise that resolves to an API response containing the kill switches.
-   * @link https://docs.alekeagle.me/api/killswitches#put-killswitches-id
+   * @link https://docs.cumulonimbus.link/api/killswitches#put-killswitches-id
    */
   public enableKillSwitch = this.manufactureMethod<
     [
@@ -1497,7 +1497,7 @@ class Cumulonimbus {
   /**
    * Disables the specified kill switch.
    * @returns A promise that resolves to an API response containing the kill switches.
-   * @link https://docs.alekeagle.me/api/killswitches#delete-killswitches-id
+   * @link https://docs.cumulonimbus.link/api/killswitches#delete-killswitches-id
    */
   public disableKillSwitch = this.manufactureMethod<
     [
@@ -1520,7 +1520,7 @@ class Cumulonimbus {
   /**
    * Disables all kill switches.
    * @returns A promise that resolves to an API response containing the kill switches.
-   * @link https://docs.alekeagle.me/api/killswitches#delete-killswitches
+   * @link https://docs.cumulonimbus.link/api/killswitches#delete-killswitches
    */
   public disableAllKillSwitches = this.manufactureMethod<
     [passwordOrSFR: string | Cumulonimbus.SecondFactorResponse],
@@ -1537,7 +1537,7 @@ class Cumulonimbus {
   /**
    * Begin the process of registering a TOTP second factor.
    * @returns A promise that resolves to an API response containing the data to complete the registration.
-   * @link https://docs.alekeagle.me/api/secondfactor#post-users-me-2fa-totp
+   * @link https://docs.cumulonimbus.link/api/secondfactor#post-users-me-2fa-totp
    */
   public beginTOTPRegistration = this.manufactureMethod<
     [passwordOrSFR: string | Cumulonimbus.SecondFactorResponse],
@@ -1552,7 +1552,7 @@ class Cumulonimbus {
   /**
    * Complete the registration of a TOTP second factor.
    * @returns A promise that resolves to an API response containing the second factor.
-   * @link https://docs.alekeagle.me/api/secondfactor#post-users-me-2fa-totp-confirm
+   * @link https://docs.cumulonimbus.link/api/secondfactor#post-users-me-2fa-totp-confirm
    */
   public confirmTOTPRegistration = this.manufactureMethod<
     [token: string, name: string, code: string],
@@ -1564,7 +1564,7 @@ class Cumulonimbus {
   /**
    * Begin the process of registering a WebAuthn second factor.
    * @returns A promise that resolves to an API response containing the data to complete the registration.
-   * @link https://docs.alekeagle.me/api/secondfactor#post-users-me-2fa-webauthn
+   * @link https://docs.cumulonimbus.link/api/secondfactor#post-users-me-2fa-webauthn
    */
   public beginWebAuthnRegistration = this.manufactureMethod<
     [passwordOrSFR: string | Cumulonimbus.SecondFactorResponse],
@@ -1579,7 +1579,7 @@ class Cumulonimbus {
   /**
    * Complete the registration of a WebAuthn second factor.
    * @returns A promise that resolves to an API response containing the second factor.
-   * @link https://docs.alekeagle.me/api/secondfactor#post-users-me-2fa-webauthn-confirm
+   * @link https://docs.cumulonimbus.link/api/secondfactor#post-users-me-2fa-webauthn-confirm
    */
   public confirmWebAuthnRegistration = this.manufactureMethod<
     [token: string, name: string, response: RegistrationResponseJSON],
@@ -1594,7 +1594,7 @@ class Cumulonimbus {
   /**
    * Regenerate second factor backup codes.
    * @returns A promise that resolves to an API response containing the backup codes.
-   * @link https://docs.alekeagle.me/api/secondfactor#post-users-me-2fa-backup
+   * @link https://docs.cumulonimbus.link/api/secondfactor#post-users-me-2fa-backup
    */
   public regenerateBackupCodes = this.manufactureMethod<
     [passwordOrSFR: string | Cumulonimbus.SecondFactorResponse],
@@ -1609,7 +1609,7 @@ class Cumulonimbus {
   /**
    * Get a list of your second factors.
    * @returns A promise that resolves to an API response containing the second factors.
-   * @link https://docs.alekeagle.me/api/secondfactor#get-users-me-2fa
+   * @link https://docs.cumulonimbus.link/api/secondfactor#get-users-me-2fa
    */
   public getSelfSecondFactors = this.manufactureMethodGet<
     [options?: { limit?: number; offset?: number }],
@@ -1619,7 +1619,7 @@ class Cumulonimbus {
   /**
    * Get a list of a user's second factors.
    * @returns A promise that resolves to an API response containing the second factors.
-   * @link https://docs.alekeagle.me/api/secondfactor#get-users-id-2fa
+   * @link https://docs.cumulonimbus.link/api/secondfactor#get-users-id-2fa
    */
   public getUserSecondFactors = this.manufactureMethodGet<
     [id: string, options?: { limit?: number; offset?: number }],
@@ -1629,7 +1629,7 @@ class Cumulonimbus {
   /**
    * Get information about one of your own second factors.
    * @returns A promise that resolves to an API response containing the second factor.
-   * @link https://docs.alekeagle.me/api/secondfactor#get-users-me-2fa-id
+   * @link https://docs.cumulonimbus.link/api/secondfactor#get-users-me-2fa-id
    */
   public getSelfSecondFactor = this.manufactureMethodGet<
     [id: string],
@@ -1639,7 +1639,7 @@ class Cumulonimbus {
   /**
    * Get information about one of a user's second factors.
    * @returns A promise that resolves to an API response containing the second factor.
-   * @link https://docs.alekeagle.me/api/secondfactor#get-users-uid-2fa-id
+   * @link https://docs.cumulonimbus.link/api/secondfactor#get-users-uid-2fa-id
    */
   public getUserSecondFactor = this.manufactureMethodGet<
     [uid: string, id: string],
@@ -1649,7 +1649,7 @@ class Cumulonimbus {
   /**
    * Delete one of your own second factors.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/secondfactor#delete-users-me-2fa-id
+   * @link https://docs.cumulonimbus.link/api/secondfactor#delete-users-me-2fa-id
    */
   public deleteSelfSecondFactor = this.manufactureMethod<
     [id: string, passwordOrSFR: string | Cumulonimbus.SecondFactorResponse],
@@ -1669,7 +1669,7 @@ class Cumulonimbus {
   /**
    * Delete one of a user's second factors.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/secondfactor#delete-users-uid-2fa-id
+   * @link https://docs.cumulonimbus.link/api/secondfactor#delete-users-uid-2fa-id
    */
   public deleteUserSecondFactor = this.manufactureMethod<
     [
@@ -1693,7 +1693,7 @@ class Cumulonimbus {
   /**
    * Delete a list of your own second factors.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/secondfactor#delete-users-me-2fa
+   * @link https://docs.cumulonimbus.link/api/secondfactor#delete-users-me-2fa
    */
   public deleteSelfSecondFactors = this.manufactureMethod<
     [ids: string[], passwordOrSFR: string | Cumulonimbus.SecondFactorResponse],
@@ -1709,7 +1709,7 @@ class Cumulonimbus {
   /**
    * Delete a list of a user's second factors.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/secondfactor#delete-users-uid-2fa
+   * @link https://docs.cumulonimbus.link/api/secondfactor#delete-users-uid-2fa
    */
   public deleteUserSecondFactors = this.manufactureMethod<
     [
@@ -1734,7 +1734,7 @@ class Cumulonimbus {
   /**
    * Delete all of your own second factors.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/secondfactor#delete-users-me-2fa-all
+   * @link https://docs.cumulonimbus.link/api/secondfactor#delete-users-me-2fa-all
    */
   public deleteAllSelfSecondFactors = this.manufactureMethod<
     [passwordOrSFR: string | Cumulonimbus.SecondFactorResponse],
@@ -1749,7 +1749,7 @@ class Cumulonimbus {
   /**
    * Delete all of a user's second factors.
    * @returns A promise that resolves to an API response containing the success message.
-   * @link https://docs.alekeagle.me/api/secondfactor#delete-users-uid-2fa-all
+   * @link https://docs.cumulonimbus.link/api/secondfactor#delete-users-uid-2fa-all
    */
   public deleteAllUserSecondFactors = this.manufactureMethod<
     [uid: string, passwordOrSFR: string | Cumulonimbus.SecondFactorResponse],
@@ -1771,7 +1771,7 @@ class Cumulonimbus {
   /**
    * Get the current LogLevel.
    * @returns A promise that resolves to an API response containing the log level.
-   * @link https://docs.alekeagle.me/api/utility#get-loglevel
+   * @link https://docs.cumulonimbus.link/api/utility#get-loglevel
    *
    */
   public getLogLevel = this.manufactureMethodGet<[], Structures.LogLevel>(
@@ -1781,7 +1781,7 @@ class Cumulonimbus {
   /**
    * Set the LogLevel.
    * @returns A promise that resolves to an API response containing the log level.
-   * @link https://docs.alekeagle.me/api/utility#patch-loglevel
+   * @link https://docs.cumulonimbus.link/api/utility#patch-loglevel
    */
   public setLogLevel = this.manufactureMethod<
     [
@@ -1802,7 +1802,7 @@ class Cumulonimbus {
   /**
    * Upload a file to the Cumulonimbus API.
    * @returns A promise that resolves to an API response containing URLs to the file.
-   * @link https://docs.alekeagle.me/api/file#post-upload
+   * @link https://docs.cumulonimbus.link/api/file#post-upload
    */
   public async upload(
     file: string | File | Blob | ArrayBuffer | Uint8Array,
@@ -1844,8 +1844,8 @@ class Cumulonimbus {
 }
 
 namespace Cumulonimbus {
-  export const BASE_URL = 'https://alekeagle.me/api';
-  export const BASE_THUMBNAIL_URL = 'https://previews.alekeagle.me';
+  export const BASE_URL = 'https://cumulonimbus.link/api';
+  export const BASE_THUMBNAIL_URL = 'https://previews.cumulonimbus.link';
   export const VERSION: string = version;
 
   export interface RatelimitData {
