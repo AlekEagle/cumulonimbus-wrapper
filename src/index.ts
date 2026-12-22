@@ -380,6 +380,92 @@ class Cumulonimbus {
     return json as Structures.Success<'PASSWORD_RESET_SUCCESS'>;
   }
 
+  /**
+   * Lock down an account with a provided account lockdown token.
+   * @returns A promise that resolves when the account has been locked down.
+   * @link https://docs.cumulonimbus.link/api/accountrecovery#post-account-lockdown
+   */
+  public static async accountLockdown(
+    token: string,
+    clientOptions?: Cumulonimbus.ClientOptions,
+  ): Promise<Structures.Success<'ACCOUNT_LOCKDOWN_SUCCESS'>> {
+    const headers: { [key: string]: string } = {
+      'Content-Type': 'application/json',
+      'User-Agent': USER_AGENT,
+    };
+    const res = await fetch(
+      (clientOptions && clientOptions.baseURL
+        ? clientOptions.baseURL
+        : Cumulonimbus.BASE_URL) + '/account-lockdown',
+      {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          token,
+        }),
+      },
+    );
+
+    let ratelimit = Cumulonimbus.getRatelimitHeaders(res);
+
+    const json: any = await res.json();
+
+    if (!res.ok) {
+      switch ((json as Structures.Error).code) {
+        case 'MISSING_FIELDS_ERROR':
+          throw new Cumulonimbus.MissingFieldsError(json, ratelimit);
+        default:
+          throw new Cumulonimbus.ResponseError(json, ratelimit);
+      }
+    }
+
+    return json as Structures.Success<'ACCOUNT_LOCKDOWN_SUCCESS'>;
+  }
+
+  /**
+   * Roll back an account change with a provided account rollback token, optionally locking down the account afterwards.
+   * @returns A promise that resolves when the account rollback has been completed.
+   * @link https://docs.cumulonimbus.link/api/accountrecovery#post-account-rollback
+   */
+  public static async accountRollback(
+    token: string,
+    alsoLockdown: boolean = false,
+    clientOptions?: Cumulonimbus.ClientOptions,
+  ): Promise<Structures.Success<'ACCOUNT_ROLLBACK_SUCCESS'>> {
+    const headers: { [key: string]: string } = {
+      'Content-Type': 'application/json',
+      'User-Agent': USER_AGENT,
+    };
+    const res = await fetch(
+      (clientOptions && clientOptions.baseURL
+        ? clientOptions.baseURL
+        : Cumulonimbus.BASE_URL) + '/account-rollback',
+      {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          token,
+          alsoLockdown,
+        }),
+      },
+    );
+
+    let ratelimit = Cumulonimbus.getRatelimitHeaders(res);
+
+    const json: any = await res.json();
+
+    if (!res.ok) {
+      switch ((json as Structures.Error).code) {
+        case 'MISSING_FIELDS_ERROR':
+          throw new Cumulonimbus.MissingFieldsError(json, ratelimit);
+        default:
+          throw new Cumulonimbus.ResponseError(json, ratelimit);
+      }
+    }
+
+    return json as Structures.Success<'ACCOUNT_ROLLBACK_SUCCESS'>;
+  }
+
   // API Status Methods
 
   /**
@@ -746,6 +832,120 @@ class Cumulonimbus {
     (_, email, passwordOrSFR) =>
       JSON.stringify({
         email,
+        'password':
+          typeof passwordOrSFR === 'string' ? passwordOrSFR : undefined,
+        '2fa': typeof passwordOrSFR === 'string' ? undefined : passwordOrSFR,
+      }),
+  );
+
+  /**
+   * Edit your own notification preferences.
+   * @returns A promise that resolves to an API response containing the user.
+   * @link https://docs.cumulonimbus.link/api/account#put-users-me-notification-preferences
+   */
+  public editSelfNotificationPreferences = this.manufactureMethod<
+    [notificationPreferences: number],
+    Structures.User
+  >(
+    '/users/me/notification-preferences',
+    'PUT',
+    WITH_BODY,
+    (notificationPreferences) =>
+      JSON.stringify({
+        notificationPreferences,
+      }),
+  );
+
+  /**
+   * Edit a user's notification preferences.
+   * @returns A promise that resolves to an API response containing the user.
+   * @link https://docs.cumulonimbus.link/api/account#put-users-id-notification-preferences
+   */
+  public editUserNotificationPreferences = this.manufactureMethod<
+    [
+      id: string,
+      notificationPreferences: number,
+      passwordOrSFR: string | Cumulonimbus.SecondFactorResponse,
+    ],
+    Structures.User
+  >(
+    (uid) => `/users/${uid}/notification-preferences`,
+    'PUT',
+    WITH_BODY,
+    (_, notificationPreferences, passwordOrSFR) =>
+      JSON.stringify({
+        notificationPreferences,
+        'password':
+          typeof passwordOrSFR === 'string' ? passwordOrSFR : undefined,
+        '2fa': typeof passwordOrSFR === 'string' ? undefined : passwordOrSFR,
+      }),
+  );
+
+  /**
+   * Enable one of your own notification preferences.
+   * @returns A promise that resolves to an API response containing the user.
+   * @link https://docs.cumulonimbus.link/api/account#put-users-me-notification-preferences-preference
+   */
+  public enableSelfNotificationPreference = this.manufactureMethod<
+    [preference: Enums.NotificationPreferenceFlags],
+    Structures.User
+  >((preference) => `/users/me/notification-preferences/${preference}`, 'PUT');
+
+  /**
+   * Enable one of a user's notification preferences.
+   * @returns A promise that resolves to an API response containing the user.
+   * @link https://docs.cumulonimbus.link/api/account#put-users-id-notification-preferences-preference
+   */
+  public enableUserNotificationPreference = this.manufactureMethod<
+    [
+      id: string,
+      preference: Enums.NotificationPreferenceFlags,
+      passwordOrSFR: string | Cumulonimbus.SecondFactorResponse,
+    ],
+    Structures.User
+  >(
+    (uid, preference) => `/users/${uid}/notification-preferences/${preference}`,
+    'PUT',
+    WITH_BODY,
+    (_, __, passwordOrSFR) =>
+      JSON.stringify({
+        'password':
+          typeof passwordOrSFR === 'string' ? passwordOrSFR : undefined,
+        '2fa': typeof passwordOrSFR === 'string' ? undefined : passwordOrSFR,
+      }),
+  );
+
+  /**
+   * Disable one of your own notification preferences.
+   * @returns A promise that resolves to an API response containing the user.
+   * @link https://docs.cumulonimbus.link/api/account#delete-users-me-notification-preferences-preference
+   */
+  public disableSelfNotificationPreference = this.manufactureMethod<
+    [preference: Enums.NotificationPreferenceFlags],
+    Structures.User
+  >(
+    (preference) => `/users/me/notification-preferences/${preference}`,
+    'DELETE',
+  );
+
+  /**
+   * Disable one of a user's notification preferences.
+   * @returns A promise that resolves to an API response containing the user.
+   * @link https://docs.cumulonimbus.link/api/account#delete-users-id-notification-preferences-preference
+   */
+  public disableUserNotificationPreference = this.manufactureMethod<
+    [
+      id: string,
+      preference: Enums.NotificationPreferenceFlags,
+      passwordOrSFR: string | Cumulonimbus.SecondFactorResponse,
+    ],
+    Structures.User
+  >(
+    (uid, preference) => `/users/${uid}/notification-preferences/${preference}`,
+    'DELETE',
+    WITH_BODY,
+    (_, __, passwordOrSFR) =>
+      JSON.stringify({
         'password':
           typeof passwordOrSFR === 'string' ? passwordOrSFR : undefined,
         '2fa': typeof passwordOrSFR === 'string' ? undefined : passwordOrSFR,
@@ -1961,6 +2161,8 @@ namespace Cumulonimbus {
   export type LogLevel = Enums.LogLevel;
   export const InstructionStepActions = Enums.InstructionStepActions;
   export type InstructionStepActions = Enums.InstructionStepActions;
+  export const NotificationPreferenceFlags = Enums.NotificationPreferenceFlags;
+  export type NotificationPreferenceFlags = Enums.NotificationPreferenceFlags;
 }
 
 export default Cumulonimbus;
