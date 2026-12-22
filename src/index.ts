@@ -344,6 +344,7 @@ class Cumulonimbus {
   public static async passwordReset(
     token: string,
     password: string,
+    revokeSessions: boolean = false,
     clientOptions?: Cumulonimbus.ClientOptions,
   ): Promise<Structures.Success<'PASSWORD_RESET_SUCCESS'>> {
     const headers: { [key: string]: string } = {
@@ -360,6 +361,7 @@ class Cumulonimbus {
         body: JSON.stringify({
           token,
           password,
+          revokeSessions,
         }),
       },
     );
